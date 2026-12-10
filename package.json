@@ -1,0 +1,8 @@
+{
+  "name": "skywatch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node apps/server/src/main.js"
+  }
+}
