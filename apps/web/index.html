@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2c">
+  <title>SkyWatch — lietadlá v okolí</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/" aria-label="SkyWatch úvod"><span class="brand-icon">✈</span> SkyWatch</a><span class="top-note">TVÔJ PREHĽAD OBLOHY</span></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">PREHĽAD LETOVEJ PREVÁDZKY</p><h1>Čo práve letí<br>nad tebou?</h1><p class="lead">Lietadlá v okolí na jednom mieste.<br>Objav aj tie, ktoré stoja za pohľad nahor.</p></div><div class="sky-art" aria-hidden="true"><div class="orbit one"></div><div class="orbit two"></div><div class="orbit three"></div><span class="art-plane">✈</span><span class="art-caption">POZRI SA HORE.</span></div></section>
+    <form id="controls" class="controls"><div class="field"><label for="area">Oblasť sledovania</label><select id="area" name="area"><option value="current">Podľa konfigurácie</option><option value="freistadt">Freistadt</option><option value="trencin">Trenčín</option><option value="vienna">Viedeň</option><option value="zilina">Žilina</option></select></div><div class="radius"><span>Dosah sledovania</span><strong>50 <small>km</small></strong></div><button id="refresh" type="submit">Načítať lietadlá</button></form>
+    <div id="status" class="status" role="status" aria-live="polite">Vyber oblasť a načítaj aktuálne dáta.</div>
+    <section class="metrics" aria-label="Prehľad"><div><span>LIETADLÁ V OBLASTI</span><strong id="count">—</strong></div><div><span>AIRBUS A380</span><strong id="interesting">—</strong></div><div><span>POSLEDNÉ NAČÍTANIE</span><strong id="updated" class="time">—</strong></div></section>
+    <section class="traffic"><div class="section-heading"><div><p class="eyebrow">AKTUÁLNE POZOROVANIA</p><h2 id="heading">Lietadlá v okolí</h2></div><span class="source">Zdroj: <a href="https://www.adsb.lol/" target="_blank" rel="noreferrer">adsb.lol</a></span></div><div id="empty" class="empty">Tvoja obloha čaká na prvé načítanie.</div><div class="table-wrap" id="table-wrap" hidden><table><thead><tr><th>Let</th><th>Registrácia</th><th>Typ lietadla</th><th>Poloha</th><th>Pozorovanie</th></tr></thead><tbody id="aircraft"></tbody></table></div></section>
+    <footer><span>SkyWatch · Vždy je na čo sa pozrieť.</span><span>Načítanie na požiadanie · údaje sa môžu oneskoriť</span></footer>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node apps/server/src/main.js"
+    "start": "node --use-system-ca apps/server/src/main.js",
+    "aircraft": "node --use-system-ca apps/server/src/fetch-aircraft.js",
+    "aircraft:watch": "node --use-system-ca apps/server/src/fetch-aircraft.js --watch"
   }
 }
