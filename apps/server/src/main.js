@@ -5,6 +5,7 @@ import { wait } from './wait.js';
 import { monitoringArea } from './config.js';
 import { startNotifier } from './notifier.js';
 import { createPush } from './push.js';
+import { fetchDetails } from './details.js';
 
 const areas = {
   freistadt: { name: 'Freistadt', lat: 48.5119, lon: 14.5045, radiusKm: 50 },
@@ -50,6 +51,19 @@ const server = createServer(async (request, response) => {
   }
 
   if (push && await push.handle(request, response, url)) return;
+
+  if (request.method === 'GET' && url.pathname === '/api/details') {
+    try {
+      const details = await fetchDetails(url.searchParams.get('hex'), url.searchParams.get('callsign'));
+      if (!details) response.statusCode = 400;
+      response.end(JSON.stringify(details ?? { error: 'Neplatné lietadlo.' }));
+    } catch (error) {
+      console.error('Detail lietadla zlyhal:', error.message);
+      response.statusCode = 502;
+      response.end(JSON.stringify({ error: 'Detaily sú momentálne nedostupné.' }));
+    }
+    return;
+  }
 
   if (request.method === 'GET' && url.pathname === '/api/aircraft') {
     const key = url.searchParams.get('area') ?? 'current';

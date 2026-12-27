@@ -7,6 +7,7 @@
 ## Čo vie
 
 - mapa a tabuľka lietadiel v okruhu 50 km (Žilina, Trenčín, Viedeň, Freistadt), obnovuje sa každých 10 sekúnd, lietadlá sa hýbu plynule
+- po kliknutí na lietadlo výška, rýchlosť, stúpanie, trasa a majiteľ ([adsbdb](https://www.adsbdb.com/))
 - aerolinka (orientačne podľa callsignu), registrácia, typ a smer letu
 - zvýraznenie Airbusu A380
 - upozornenie cez Web Push, keď má A380, Boeing 747, vojenský či iný vzácny stroj alebo lietadlo v núdzi v najbližšej minúte preletieť do 30 km od teba, aj pri zatvorenej stránke (na iPhone treba stránku najprv pridať na plochu)

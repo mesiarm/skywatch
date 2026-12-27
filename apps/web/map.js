@@ -52,6 +52,53 @@ export function createAircraftMap() {
     if (changed) center();
   }
 
+  const detailsCache = new Map();
+
+  // Trasu a majiteľa doplníme až po otvorení detailu.
+  async function addDetails(marker, aircraft) {
+    const popup = marker.getPopup().getContent();
+    if (popup.dataset.details) return;
+    popup.dataset.details = 'loading';
+    const query = new URLSearchParams({ hex: aircraft.hex, callsign: aircraft.flight?.trim() ?? '' });
+    const key = query.toString();
+    try {
+      let details = detailsCache.get(key);
+      if (!details) {
+        const response = await fetch(`/api/details?${key}`);
+        if (!response.ok) throw new Error();
+        details = await response.json();
+        detailsCache.set(key, details);
+      }
+      const { origin, destination, owner } = details;
+      const place = item => `${item.city} (${item.code})`;
+      addLine(popup, origin && destination ? `Trasa: ${place(origin)} → ${place(destination)} (podľa callsignu)` : 'Trasa: neznáma');
+      if (owner) addLine(popup, `Majiteľ: ${owner}`);
+      marker.getPopup().update();
+    } catch {
+      delete popup.dataset.details;
+    }
+  }
+
+  function addLine(popup, text) {
+    const line = document.createElement('div');
+    line.textContent = text;
+    popup.append(line);
+  }
+
+  // Údaje, ktoré posiela priamo zdroj (stopy, uzly, stopy za minútu).
+  function flightData({ alt_baro: altitude, gs, baro_rate: rate, desc }) {
+    const lines = [];
+    if (desc) lines.push(`Model: ${desc}`);
+    if (altitude === 'ground') lines.push('Na zemi');
+    else if (Number.isFinite(altitude)) lines.push(`Výška: ${(Math.round(altitude * 0.3048 / 10) * 10).toLocaleString('sk-SK')} m`);
+    if (Number.isFinite(gs)) lines.push(`Rýchlosť: ${Math.round(gs * 1.852)} km/h`);
+    if (Number.isFinite(rate) && altitude !== 'ground') {
+      const speed = Math.abs(rate * 0.3048 / 60);
+      lines.push(speed < 1 ? 'Letí vodorovne' : `${rate > 0 ? 'Stúpa' : 'Klesá'}: ${speed.toFixed(0)} m/s`);
+    }
+    return lines;
+  }
+
   function popupFor(aircraft) {
     const popup = document.createElement('div');
     popup.className = 'flight-popup';
@@ -62,6 +109,7 @@ export function createAircraftMap() {
       `Aerolinka: ${getAirline(aircraft.flight).name} (podľa callsignu)`,
       `Registrácia: ${aircraft.r ?? '—'}`,
       `Typ: ${aircraft.t === 'A388' ? 'Airbus A380 (A388)' : aircraft.t ?? '—'}`,
+      ...flightData(aircraft),
       `Poloha: ${aircraft.lat.toFixed(4)}, ${aircraft.lon.toFixed(4)}`,
       Number.isFinite(aircraft.track) ? `Smer letu: ${Math.round(aircraft.track)}°` : 'Smer letu: nedostupný',
     ]) {
@@ -101,6 +149,7 @@ export function createAircraftMap() {
       label.textContent = `${callsign} · ${airline.name}`;
       marker.bindTooltip(label, { direction: 'top', offset: [0, -14] });
       marker.bindPopup(popupFor(aircraft));
+      marker.on('popupopen', () => addDetails(marker, aircraft));
       if (Number.isFinite(aircraft.gs) && hasHeading && aircraft.alt_baro !== 'ground') {
         const item = { marker, aircraft, receivedAt, ageSeconds: (data.ageMs ?? 0) / 1000 + (aircraft.seen_pos ?? 0) };
         moving.push(item);
