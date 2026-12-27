@@ -1,0 +1,22 @@
+name: skywatch
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: skywatch
+    restart: unless-stopped
+    init: true
+    # Tajné nastavenia notifikácií, súbor existuje len na serveri.
+    env_file:
+      - path: ../.env
+        required: false
+    # Appka počúva len na 127.0.0.1:3001, preto sieť hostiteľa.
+    network_mode: host
+    volumes:
+      - data:/app/data
+    mem_limit: 256m
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  data:

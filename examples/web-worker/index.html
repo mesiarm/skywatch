@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Worker – pokus</title>
+  <style>
+    body { font: 18px/1.6 system-ui, sans-serif; max-width: 760px; margin: 60px auto; padding: 0 24px; background: #f5f7fb; color: #172338; }
+    button { font: inherit; padding: 12px 18px; margin: 6px 6px 6px 0; cursor: pointer; border: 1px solid #b5c3d8; border-radius: 10px; background: white; }
+    button:disabled { opacity: .5; cursor: wait; }
+    #click { background: #173d89; color: white; }
+    #result { min-height: 90px; padding: 20px; background: white; border-radius: 12px; }
+    code { background: #e4eaf3; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Výpočet na stránke alebo vo workeri?</h1>
+  <p>Spusti približne trojsekundový výpočet a počas neho klikaj na počítadlo. Potom vyskúšaj druhý spôsob.</p>
+  <button id="worker">Výpočet vo Web Workeri</button>
+  <button id="main">Výpočet na hlavnom vlákne</button>
+  <p><button id="click">Kliknutia: 0</button></p>
+  <p>Časovač stránky: <strong id="ticks">0</strong> (aktualizuje sa každých 100 ms)</p>
+  <p id="result" role="status">Pripravené. Najprv vyskúšaj Web Worker.</p>
+  <p>Vo workeri počítadlo aj časovač reagujú. Na hlavnom vlákne sa počas výpočtu zastavia; kliknutia sa môžu spracovať až potom.</p>
+  <p>Zdrojové súbory: <code>index.html</code>, <code>main.js</code>, <code>worker.js</code> a <code>calculate.js</code>.</p>
+  <hr>
+  <h2>Dva workery: A ↔ B</h2>
+  <p>Hlavné vlákno odovzdá workerom konce kanála. A pošle číslo priamo B, B ho zdvojnásobí a odpovie A.</p>
+  <label for="number">Číslo pre worker B:</label>
+  <input id="number" type="number" value="21" min="-1000000" max="1000000" step="1" style="font: inherit; width: 140px; padding: 10px;">
+  <button id="send-between-workers">Spusti komunikáciu A ↔ B</button>
+  <ol id="messages" aria-live="polite"><li>Pripravené na odoslanie.</li></ol>
+  <p>Výpis na stránke tvoria hlásenia workerov. Samotné číslo a odpoveď prechádzajú cez <code>MessageChannel</code>; hlavné vlákno ich nepreposiela.</p>
+  <p>Kód pokusu: <code>communication.js</code>, <code>worker-a.js</code>, <code>worker-b.js</code>.</p>
+  <script type="module" src="./communication.js"></script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
+

@@ -3,8 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "node --test apps/server/test/*.test.js",
     "start": "node --use-system-ca apps/server/src/main.js",
     "aircraft": "node --use-system-ca apps/server/src/fetch-aircraft.js",
     "aircraft:watch": "node --use-system-ca apps/server/src/fetch-aircraft.js --watch"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "web-push": "^3.6.7"
   }
 }

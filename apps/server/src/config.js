@@ -1,6 +1,6 @@
 export const monitoringArea = {
-  name: 'Freistadt',
-  lat: 48.5119,
-  lon: 14.5045,
+  name: 'Žilina',
+  lat: 49.223,
+  lon: 18.7394,
   radiusKm: 50,
 };
