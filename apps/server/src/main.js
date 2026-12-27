@@ -3,6 +3,8 @@ import { fetchAircraft } from './aircraft-source.js';
 import { createServer } from 'node:http';
 import { wait } from './wait.js';
 import { monitoringArea } from './config.js';
+import { startNotifier } from './notifier.js';
+import { createPush } from './push.js';
 
 const areas = {
   freistadt: { name: 'Freistadt', lat: 48.5119, lon: 14.5045, radiusKm: 50 },
@@ -15,7 +17,16 @@ const assets = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
   '/styles.css': ['styles.css', 'text/css; charset=utf-8'],
+  '/map.js': ['map.js', 'text/javascript; charset=utf-8'],
+  '/airlines.js': ['airlines.js', 'text/javascript; charset=utf-8'],
+  '/push.js': ['push.js', 'text/javascript; charset=utf-8'],
+  '/sw.js': ['sw.js', 'text/javascript; charset=utf-8'],
+  '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json'],
+  '/icon.png': ['icon.png', 'image/png'],
+  '/leaflet.js': ['../../node_modules/leaflet/dist/leaflet.js', 'text/javascript; charset=utf-8'],
+  '/leaflet.css': ['../../node_modules/leaflet/dist/leaflet.css', 'text/css; charset=utf-8'],
 };
+const push = await createPush();
 const snapshots = new Map();
 const pending = new Map();
 
@@ -36,6 +47,8 @@ const server = createServer(async (request, response) => {
     }
     return;
   }
+
+  if (push && await push.handle(request, response, url)) return;
 
   if (request.method === 'GET' && url.pathname === '/api/aircraft') {
     const key = url.searchParams.get('area') ?? 'current';
@@ -110,6 +123,7 @@ const server = createServer(async (request, response) => {
 });
 
 server.listen(3001, '127.0.0.1', () => {
+  startNotifier(push);
   console.log('SkyWatch UI: http://localhost:3001');
   console.log('Čakanie: http://localhost:3001/wait?ms=1000');
 });

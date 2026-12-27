@@ -9,3 +9,6 @@ coverage/
 *.log
 *:Zone.Identifier
 *Zone.Identifier
+
+# odbery upozornení s polohou
+data/
