@@ -11,7 +11,7 @@ do {
     console.log(`[${new Date().toLocaleTimeString('sk-SK')}] Načítavam lietadlá: ${monitoringArea.name}, približne ${monitoringArea.radiusKm} km.`);
     const aircraftList = await fetchAircraft(monitoringArea);
 
-    console.log(`Zdroj: adsb.lol. Nájdených lietadiel: ${aircraftList.length}`);
+    console.log(`Nájdených lietadiel: ${aircraftList.length}`);
     console.table(aircraftList.map((aircraft) => ({
       callsign: aircraft.flight?.trim() || '—',
       registration: aircraft.r ?? '—',

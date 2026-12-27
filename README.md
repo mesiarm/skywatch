@@ -17,7 +17,7 @@
 - **Server:** Node.js bez webového frameworku (vstavaný `http` modul). Odpovede zo zdroja dát drží 9 sekúnd v pamäti.
 - **Frontend:** čisté HTML, CSS a JavaScript, mapa v Leaflet s podkladom OpenStreetMap.
 - **Upozornenia:** server z polohy, rýchlosti a smeru lietadla počíta, ako blízko preletí. Blízkych odberateľov obslúži jedným dotazom na zdroj dát.
-- **Dáta o lietadlách:** [adsb.lol](https://www.adsb.lol/).
+- **Dáta o lietadlách:** [adsb.fi](https://adsb.fi/) (osobné nekomerčné použitie), záložne [adsb.lol](https://www.adsb.lol/).
 - **Nasadenie:** Docker za nginx.
 
 ## Spustenie

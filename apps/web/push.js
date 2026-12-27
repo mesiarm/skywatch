@@ -74,4 +74,11 @@ button.addEventListener('click', async () => {
   }
 });
 
-init().catch(() => { status.textContent = 'Upozornenia sa teraz nedajú nastaviť.'; });
+// Pri výpadku (napr. počas nasadenia) to o chvíľu skúsime znova.
+function start() {
+  init().catch(error => {
+    status.textContent = `Upozornenia sa teraz nedajú nastaviť (${error.message}). Skúšam znova…`;
+    setTimeout(start, 10_000);
+  });
+}
+start();
