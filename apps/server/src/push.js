@@ -55,7 +55,7 @@ export async function createPush(env = process.env) {
       if (action === 'subscribe') {
         const subscription = parseSubscription(input);
         await store.add(subscription);
-        send(subscription, { title: '✈ SkyWatch', body: 'Upozornenia sú zapnuté. Ozveme sa, keď pôjde lietadlo nad tebou.' })
+        send(subscription, { title: '✈ SkyWatch', body: 'Upozornenia sú zapnuté. Ozveme sa, keď nad tebou poletí A380 alebo iné zaujímavé lietadlo.' })
           .catch(error => console.error('Uvítacie upozornenie zlyhalo:', error.message));
       } else {
         await store.remove(parseEndpoint(input?.endpoint));

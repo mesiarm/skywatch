@@ -12,6 +12,22 @@ export function createAircraftMap() {
   let circle;
   let currentArea;
   let tileFailed = false;
+  let moving = [];
+
+  // Medzi načítaniami polohu odhadujeme z rýchlosti (uzly) a smeru letu.
+  function positionNow({ aircraft, ageSeconds, receivedAt }) {
+    const seconds = Math.min(60, ageSeconds + (performance.now() - receivedAt) / 1000);
+    const km = aircraft.gs * 1.852 / 3600 * seconds;
+    const heading = aircraft.track * Math.PI / 180;
+    return [
+      aircraft.lat + km * Math.cos(heading) / 111.32,
+      aircraft.lon + km * Math.sin(heading) / (111.32 * Math.cos(aircraft.lat * Math.PI / 180)),
+    ];
+  }
+  setInterval(() => {
+    if (document.hidden) return;
+    for (const item of moving) item.marker.setLatLng(positionNow(item));
+  }, 1000);
 
   tiles.on('tileerror', () => {
     tileFailed = true;
@@ -61,6 +77,8 @@ export function createAircraftMap() {
     // Odstránime staré polohy aj lietadlá, ktoré už zdroj nevracia.
     const openId = markers.getLayers().find(marker => marker.isPopupOpen())?.options.aircraftId;
     markers.clearLayers();
+    moving = [];
+    const receivedAt = performance.now();
     let located = 0;
     for (const aircraft of data.aircraft) {
       if (!Number.isFinite(aircraft.lat) || !Number.isFinite(aircraft.lon) || Math.abs(aircraft.lat) > 90 || Math.abs(aircraft.lon) > 180) continue;
@@ -83,6 +101,11 @@ export function createAircraftMap() {
       label.textContent = `${callsign} · ${airline.name}`;
       marker.bindTooltip(label, { direction: 'top', offset: [0, -14] });
       marker.bindPopup(popupFor(aircraft));
+      if (Number.isFinite(aircraft.gs) && hasHeading && aircraft.alt_baro !== 'ground') {
+        const item = { marker, aircraft, receivedAt, ageSeconds: (data.ageMs ?? 0) / 1000 + (aircraft.seen_pos ?? 0) };
+        moving.push(item);
+        marker.setLatLng(positionNow(item));
+      }
       // Otvorený detail ostane po obnovení otvorený a mapa sa nepohne.
       if (openId && aircraft.hex === openId) {
         marker.getPopup().options.autoPan = false;

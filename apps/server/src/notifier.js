@@ -2,6 +2,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { fetchAircraft } from './aircraft-source.js';
 import { monitoringArea } from './config.js';
 import { closestApproach } from './flyover.js';
+import { interestingReason } from './interesting.js';
 import { CELL_DEGREES, cellOf } from './subscriptions.js';
 
 const INTERVAL_MS = 30_000;
@@ -13,7 +14,7 @@ export function formatMessage(aircraft, approach) {
   const when = approach.inSeconds < 5 ? 'práve teraz' : `o ${Math.round(approach.inSeconds)} s`;
   return {
     title: `✈ ${name} ${when}`,
-    message: [aircraft.t, aircraft.r, altitude, `${approach.distanceKm.toFixed(1)} km od teba`].filter(Boolean).join(' · '),
+    message: [interestingReason(aircraft), aircraft.t, aircraft.r, altitude, `${approach.distanceKm.toFixed(1)} km od teba`].filter(Boolean).join(' · '),
   };
 }
 
@@ -41,7 +42,7 @@ function ntfyTarget(env) {
 
 export async function startNotifier(push, env = process.env) {
   const home = ntfyTarget(env);
-  const radiusKm = Number(env.NOTIFY_RADIUS_KM || 5);
+  const radiusKm = Number(env.NOTIFY_RADIUS_KM || 30);
   if (!Number.isFinite(radiusKm)) {
     console.error('Notifikácie sú vypnuté: NOTIFY_RADIUS_KM musí byť číslo.');
     return;
@@ -83,6 +84,7 @@ export async function startNotifier(push, env = process.env) {
 
 async function notify(target, list, radiusKm, notified) {
   for (const aircraft of list) {
+    if (!interestingReason(aircraft)) continue;
     const approach = closestApproach(aircraft, target);
     if (!approach || approach.distanceKm > radiusKm) continue;
     const key = `${target.id} ${aircraft.hex}`;

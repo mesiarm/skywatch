@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101c2c">
   <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icon.png">
   <title>SkyWatch — lietadlá v okolí</title>
   <link rel="stylesheet" href="/leaflet.css">
@@ -15,7 +16,7 @@
   <main>
     <section class="intro"><div><p class="eyebrow">PREHĽAD LETOVEJ PREVÁDZKY</p><h1>Čo práve letí<br>nad tebou?</h1><p class="lead">Lietadlá v okolí na jednom mieste.<br>Objav aj tie, ktoré stoja za pohľad nahor.</p></div><div class="sky-art" aria-hidden="true"><div class="orbit one"></div><div class="orbit two"></div><div class="orbit three"></div><span class="art-plane">✈</span><span class="art-caption">POZRI SA HORE.</span></div></section>
     <form id="controls" class="controls"><div class="field"><label for="area">Oblasť sledovania</label><select id="area" name="area"><option value="current">Podľa konfigurácie</option><option value="freistadt">Freistadt</option><option value="trencin">Trenčín</option><option value="vienna">Viedeň</option><option value="zilina">Žilina</option></select></div><div class="radius"><span>Dosah sledovania</span><strong>50 <small>km</small></strong></div><button id="refresh" type="submit">Obnoviť teraz</button></form>
-    <section class="alerts" aria-labelledby="alerts-heading"><div><h2 id="alerts-heading">Upozornenia na prelety</h2><p id="alerts-status" role="status">Dáme ti vedieť, keď pôjde lietadlo do 5 km od teba. Uložíme tvoju približnú polohu, kým odber nevypneš.</p></div><button id="alerts-toggle" type="button" hidden>Zapnúť upozornenia</button></section>
+    <section class="alerts" aria-labelledby="alerts-heading"><div><h2 id="alerts-heading">Upozornenia na prelety</h2><p id="alerts-status" role="status">Dáme ti vedieť, keď do 30 km od teba poletí A380, Boeing 747, vojenský či iný vzácny stroj alebo lietadlo v núdzi. Uložíme tvoju približnú polohu, kým odber nevypneš.</p></div><button id="alerts-toggle" type="button" hidden>Zapnúť upozornenia</button></section>
     <div id="status" class="status" role="status" aria-live="polite">Načítavam lietadlá…</div>
     <section class="metrics" aria-label="Prehľad"><div><span>LIETADLÁ V OBLASTI</span><strong id="count">—</strong></div><div><span>AIRBUS A380</span><strong id="interesting">—</strong></div><div><span>POSLEDNÉ NAČÍTANIE</span><strong id="updated" class="time">—</strong></div></section>
     <section class="map-section" aria-labelledby="map-heading">

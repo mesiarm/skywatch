@@ -54,7 +54,7 @@ function render(data) {
   empty.textContent = 'V tejto oblasti zdroj práve nehlási žiadne lietadlá. Skús načítanie neskôr alebo vyber inú oblasť.';
 }
 
-const REFRESH_MS = 30_000;
+const REFRESH_MS = 10_000;
 let timer;
 let latestRequest = 0;
 
@@ -71,7 +71,7 @@ async function load() {
     if (!response.ok) throw new Error(data.error ?? 'Načítanie zlyhalo.');
     render(data);
     status.className = 'status';
-    status.textContent = `${data.area.name} · okruh ${data.area.radiusKm} km · obnovuje sa každých 30 sekúnd.`;
+    status.textContent = `${data.area.name} · okruh ${data.area.radiusKm} km · live, nové dáta každých 10 sekúnd.`;
   } catch (error) {
     if (request !== latestRequest) return;
     status.className = 'status error';

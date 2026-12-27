@@ -6,15 +6,15 @@
 
 ## Čo vie
 
-- mapa a tabuľka lietadiel v okruhu 50 km (Žilina, Trenčín, Viedeň, Freistadt), obnovuje sa každých 30 sekúnd
+- mapa a tabuľka lietadiel v okruhu 50 km (Žilina, Trenčín, Viedeň, Freistadt), obnovuje sa každých 10 sekúnd, lietadlá sa hýbu plynule
 - aerolinka (orientačne podľa callsignu), registrácia, typ a smer letu
 - zvýraznenie Airbusu A380
-- upozornenie cez Web Push, keď má lietadlo v najbližšej minúte preletieť do 5 km od teba, aj pri zatvorenej stránke (na iPhone treba stránku najprv pridať na plochu)
+- upozornenie cez Web Push, keď má A380, Boeing 747, vojenský či iný vzácny stroj alebo lietadlo v núdzi v najbližšej minúte preletieť do 30 km od teba, aj pri zatvorenej stránke (na iPhone treba stránku najprv pridať na plochu)
 - voliteľne upozornenie aj cez [ntfy](https://ntfy.sh) na jedno pevné miesto
 
 ## Ako je to postavené
 
-- **Server:** Node.js bez webového frameworku (vstavaný `http` modul). Odpovede zo zdroja dát drží 30 sekúnd v pamäti.
+- **Server:** Node.js bez webového frameworku (vstavaný `http` modul). Odpovede zo zdroja dát drží 9 sekúnd v pamäti.
 - **Frontend:** čisté HTML, CSS a JavaScript, mapa v Leaflet s podkladom OpenStreetMap.
 - **Upozornenia:** server z polohy, rýchlosti a smeru lietadla počíta, ako blízko preletí. Blízkych odberateľov obslúži jedným dotazom na zdroj dát.
 - **Dáta o lietadlách:** [adsb.lol](https://www.adsb.lol/).
@@ -44,7 +44,7 @@ Do súboru `.env` (nepatrí do gitu) doplň:
 | Premenná | Význam |
 |---|---|
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | kľúče pre Web Push |
-| `NOTIFY_RADIUS_KM` | ako blízko musí lietadlo preletieť (predvolene 5) |
+| `NOTIFY_RADIUS_KM` | ako blízko musí lietadlo preletieť (predvolene 30) |
 | `NTFY_TOPIC` | voliteľné, téma v ntfy |
 | `HOME_LAT`, `HOME_LON` | voliteľné, miesto pre ntfy upozornenia |
 

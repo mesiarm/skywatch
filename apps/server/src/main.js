@@ -22,6 +22,7 @@ const assets = {
   '/push.js': ['push.js', 'text/javascript; charset=utf-8'],
   '/sw.js': ['sw.js', 'text/javascript; charset=utf-8'],
   '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json'],
+  '/favicon.svg': ['favicon.svg', 'image/svg+xml'],
   '/icon.png': ['icon.png', 'image/png'],
   '/leaflet.js': ['../../node_modules/leaflet/dist/leaflet.js', 'text/javascript; charset=utf-8'],
   '/leaflet.css': ['../../node_modules/leaflet/dist/leaflet.css', 'text/css; charset=utf-8'],
@@ -60,7 +61,7 @@ const server = createServer(async (request, response) => {
     }
     try {
       let snapshot = snapshots.get(key);
-      if (!snapshot || Date.now() - snapshot.fetchedAt > 30_000) {
+      if (!snapshot || Date.now() - snapshot.fetchedAt > 9_000) {
         if (!pending.has(key)) {
           pending.set(key, fetchAircraft(area).then(aircraft => {
             const fresh = { area, aircraft, fetchedAt: Date.now() };
@@ -71,7 +72,8 @@ const server = createServer(async (request, response) => {
         snapshot = await pending.get(key);
       }
       response.setHeader('Cache-Control', 'no-store');
-      response.end(JSON.stringify(snapshot));
+      // Vek dát počíta server, hodiny v prehliadači sa môžu líšiť.
+      response.end(JSON.stringify({ ...snapshot, ageMs: Date.now() - snapshot.fetchedAt }));
     } catch (error) {
       console.error('Načítanie lietadiel pre UI zlyhalo:', error.message);
       response.statusCode = 502;
